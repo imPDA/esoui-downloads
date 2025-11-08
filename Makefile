@@ -1,4 +1,4 @@
-.PHONY: up down app
+.PHONY: up flow down app
 DC = docker-compose -f docker-compose.yaml
 
 app:
@@ -6,6 +6,9 @@ app:
 
 up:
 	${DC} up -d --build
+
+flow:
+	${DC} up flow -d --build
 
 down:
 	${DC} down

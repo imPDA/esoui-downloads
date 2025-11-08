@@ -26,6 +26,15 @@ from core.schemas import AddonSchema, DownloadsSchema, UpdateSchema
 from models import Addon
 
 
+class RemoveFinishedInState(logging.Filter):
+    def filter(self, record):
+        return 'Finished in state Completed()' not in record.getMessage()
+
+
+logger = logging.getLogger('prefect.task_runs')
+logger.addFilter(RemoveFinishedInState())
+
+
 API_URL = os.getenv('API_URL')
 
 
